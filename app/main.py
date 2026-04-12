@@ -27,9 +27,15 @@ def validate_invoice() -> dict:
     legacy_invoice = get_legacy_invoice()
     transformed_invoice = get_transformed_invoice()
     issues = compare_payloads(legacy_invoice, transformed_invoice)
+    issue_count = len(issues)
     confidence_score = calculate_confidence_score(issues)
+    summary = (
+        f"Detected {issue_count} schema mismatches between legacy and transformed payloads."
+    )
     return {
         "status": "success" if not issues else "partial_match",
         "confidence_score": confidence_score,
         "issues": issues,
+        "issue_count": issue_count,
+        "summary": summary,
     }

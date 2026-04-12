@@ -31,3 +31,8 @@ def test_validate_invoice_endpoint_returns_partial_match():
     assert data["status"] == "partial_match"
     assert data["confidence_score"] < 100
     assert len(data["issues"]) >= 8
+    assert data["issue_count"] == len(data["issues"])
+    assert data["summary"] == (
+        f"Detected {data['issue_count']} schema mismatches "
+        "between legacy and transformed payloads."
+    )
