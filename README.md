@@ -59,6 +59,18 @@ ERP and CRM modernization projects involve high-value entities (orders, invoices
 - integrate with CI/CD gates for automated release blocking
 - extend coverage to additional domains (orders, customers, inventory)
 
+## Architecture
+
+```text
+Legacy Payload --> Validator Engine <-- Transformed Payload
+                          |
+                          v
+               Issue Detection + Confidence Score
+                          |
+                          v
+                    Validation Summary
+```
+
 ## Quick Start
 
 ```bash
