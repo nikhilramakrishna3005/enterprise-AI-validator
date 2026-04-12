@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 
-from app.models import TransformationInput
-from app.sample_data import SAMPLE_TRANSFORMATION
-from app.validator import validate_transformation
+from app.sample_data import LEGACY_INVOICE, TRANSFORMED_INVOICE
+from app.scoring import calculate_confidence_score
+from app.validator import compare_payloads
 
 app = FastAPI(title="enterprise-transformation-validator")
 
@@ -12,11 +12,24 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/sample")
-def get_sample_data() -> dict:
-    return SAMPLE_TRANSFORMATION
+@app.get("/legacy/invoice")
+def get_legacy_invoice() -> dict:
+    return LEGACY_INVOICE
 
 
-@app.post("/validate")
-def validate(payload: TransformationInput):
-    return validate_transformation(payload)
+@app.get("/transformed/invoice")
+def get_transformed_invoice() -> dict:
+    return TRANSFORMED_INVOICE
+
+
+@app.get("/validate/invoice")
+def validate_invoice() -> dict:
+    legacy_invoice = get_legacy_invoice()
+    transformed_invoice = get_transformed_invoice()
+    issues = compare_payloads(legacy_invoice, transformed_invoice)
+    confidence_score = calculate_confidence_score(issues)
+    return {
+        "status": "success" if not issues else "partial_match",
+        "confidence_score": confidence_score,
+        "issues": issues,
+    }

@@ -35,6 +35,9 @@ uvicorn app.main:app --reload
 Open:
 - Swagger UI: http://127.0.0.1:8000/docs
 - Health endpoint: http://127.0.0.1:8000/health
+- Legacy invoice: http://127.0.0.1:8000/legacy/invoice
+- Transformed invoice: http://127.0.0.1:8000/transformed/invoice
+- Validation summary: http://127.0.0.1:8000/validate/invoice
 
 ## Run tests
 
