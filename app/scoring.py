@@ -1,4 +1,4 @@
-def calculate_score(issues: list[str]) -> float:
+def calculate_score(issues: list) -> float:
     """
     Start from 100 and deduct 20 points per issue.
     The minimum score is 0.
@@ -7,7 +7,7 @@ def calculate_score(issues: list[str]) -> float:
     return float(max(0, score))
 
 
-def calculate_confidence_score(issues: list[str]) -> int:
+def calculate_confidence_score(issues: list) -> int:
     """
     Return an integer confidence score based on issue count.
     """
